@@ -16,3 +16,13 @@ mono ~/Projects/C#/Ommel/bin/Debug/Ommel.exe -noita-path '/home/zatherz/.local/s
 ```
 
 If you run this (and provide valid paths), everything should be done automatically for you. Once all the mods are stitched, the game will run (this is what the `-exe` and `-args` were for). If an error happens or something that could cause an error later is found, you will be informed in the console output. There are plans to make it more user friendly in the near future (for example, by opening up message boxes).
+
+### Steam
+
+If you want to make launching Noita from Steam run Ommel for you, simply insert the command into the "Launch Options" prompt in the game's Properties. You can unpack the release into your Noita folder (say, into a folder called `ommel`) and then insert this:
+
+```
+ommel\Ommel.exe -noita-path "C:\Program Files (x86)\Steam\steamapps\common\Noita"
+```
+
+You might need to change the path if you have the game installed in a non-standard location.
