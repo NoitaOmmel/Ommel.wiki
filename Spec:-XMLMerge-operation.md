@@ -10,7 +10,38 @@
 
 ### Behaviour
 
-The XMLMerge operation tries to intelligently merge two XML files. Children with element names that do not exist in the target file but do in the source file will be added. If a child that is mentioned in the source file also exists in the target file, only one element will remain with merged attributes (but other children of that same type will simply be added). It's somewhat hard to explain this behavior, so the best way to check it out is to just play around with it. Here's an example:
+The XMLMerge operation tries to intelligently merge two XML files. Children with element names that do not exist in the target file but do in the source file will be added. If a child that is mentioned in the source file also exists in the target file, only one element will remain with merged attributes (but other children of that same type will simply be added). It's somewhat hard to explain this behavior, so the best way to check it out is to just play around with it.
+
+### Forcing Appends
+
+XMLMerge prefers to modify existing elements instead of adding them. What this means is that an XML like this:
+
+```xml
+<Materials>
+  <CellData test="abc" />
+</Materials>
+```
+
+Will not add a new `CellData` entry to the `Materials` list of materials.xml - it will instead add a `test="abc"` attribute to the first CellData. It's very easy to change this behavior - all you have to do is add the `APPEND` special element when you want to terminate the search for existing elements and make sure Ommel starts just appending them. Example:
+
+```xml
+<Materials>
+  <APPEND />
+  <CellData test="abc" />
+</Materials>
+```
+
+Something like this also works (it will add `abc="123"` to the first existing element and add a new element):
+
+```xml
+<Materials>
+  <CellData abc="123" />
+  <APPEND />
+  <CellData test="abc" />
+</Materials>
+```
+
+### Example
 
 ```xml
 <MagicNumbers
