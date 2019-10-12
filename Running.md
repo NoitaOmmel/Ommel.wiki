@@ -1,7 +1,18 @@
-Ommel requires at least the following two arguments:
+The most verbose way to launch Ommel is like this:
 
 ```bash
-Ommel.exe -noita-path "PATH/TO/NOITA/DIR" -noita-appdata-path "PATH/TO/NOLLA_GAMES_NOITA/FOLDER"
+Ommel.exe -noita-path "PATH/TO/NOITA/DIR" -noita-appdata-path "PATH/TO/NOLLA_GAMES_NOITA/FOLDER" -exe "PATH/TO/EXECUTABLE" -args "COMMANDLINE ARGS"
 ```
 
-If you run this (and provide valid paths), everything should be done automatically for you. If an error happens or something potentially bad happens, you will be informed in the console output. There are plans to make it more user friendly in the near future (for example, by opening up message boxes).
+On Windows, it should be enough to run it like this:
+```bash
+Ommel.exe -noita-path "PATH/TO/NOITA/DIR"
+```
+
+On other platforms, you can use the `-exe` and `-args` options to run Wine (pretty large example):
+
+```bash
+mono ~/Projects/C#/Ommel/bin/Debug/Ommel.exe -noita-path '/home/zatherz/.local/share/noitawine/drive_c/Noita/' -noita-appdata-path '/home/zatherz/.local/share/noitawine/drive_c/users/zatherz/AppData/LocalLow/Nolla_Games_Noita' -extra-checks -exe env -args 'LIBGL_SHOW_FPS=true MESA_GLX_DEPTH_BITS=1024 WINEESYNC=1 WINEFSYNC=1 MESA_EXTENSION_MAX_YEAR=2003 MESA_NO_ERROR=1 vblank_mode=0 WINEPREFIX=/home/zatherz/.local/share/noitawine WINEARCH=win32 WINEPATH=/home/zatherz/.local/share/noitawine/drive_c/Noita mesa_glthread=true /home/zatherz/.local/share/lutris/runners/wine/lutris-4.16-x86_64/bin/wine noita.exe'
+```
+
+If you run this (and provide valid paths), everything should be done automatically for you. Once all the mods are stitched, the game will run (this is what the `-exe` and `-args` were for). If an error happens or something that could cause an error later is found, you will be informed in the console output. There are plans to make it more user friendly in the near future (for example, by opening up message boxes).
