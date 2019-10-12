@@ -41,6 +41,21 @@ Something like this also works (it will add `abc="123"` to the first existing el
 </Materials>
 ```
 
+### Deleting elements
+
+You can delete any element using the special `DELETE="1"` attribute. Simply put, if an element was to be picked for merging of attributes or children and it has this attribute, no element will be emitted.
+
+Example:
+
+```xml
+<Materials>
+  <CellData />
+  <CellData DELETE="1" />
+</Materials>
+```
+
+This will delete the second `CellData` element in the materials.xml file.
+
 ### Example
 
 ```xml
