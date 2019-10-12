@@ -1,6 +1,5 @@
 ```xml
 <Overwrite>
-
 	<SourceFile>ommeldata/scripts/director_init.lua</SourceFile>
 	<TargetFile>data/scripts/director_init.lua</TargetFile>
 </Overwrite>
