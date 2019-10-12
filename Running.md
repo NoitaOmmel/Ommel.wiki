@@ -25,4 +25,8 @@ If you want to make launching Noita from Steam run Ommel for you, simply insert 
 ommel\Ommel.exe -noita-path "C:\Program Files (x86)\Steam\steamapps\common\Noita"
 ```
 
-You might need to change the path if you have the game installed in a non-standard location.
+You might need to change the path if you have the game installed in a non-standard location. Without any Ommel-enabled mods, the program will act as an elaborate way to launch the game, but it will do its job the moment it sees any such mod enabled.
+
+### Important note about restarting the game
+
+Since Noita restarts itself when you click the "reload game with mods active" button in the mod manager, it will not trigger Ommel to stitch mods. You might have to close the game yourself and then restart it through Ommel for this to happen.
