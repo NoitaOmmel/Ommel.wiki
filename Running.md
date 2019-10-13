@@ -22,10 +22,12 @@ If you run this (and provide valid paths), everything should be done automatical
 If you want to make launching Noita from Steam run Ommel for you, simply insert the command into the "Launch Options" prompt in the game's Properties. You can unpack the release into your Noita folder (say, into a folder called `ommel`) and then insert this:
 
 ```
-ommel\Ommel.exe -noita-path "C:\Program Files (x86)\Steam\steamapps\common\Noita"
+ommel\Ommel.exe -noita-path "C:\Program Files (x86)\Steam\steamapps\common\Noita" %command%
 ```
 
 You might need to change the path if you have the game installed in a non-standard location. Without any Ommel-enabled mods, the program will act as an elaborate way to launch the game, but it will do its job the moment it sees any such mod enabled.
+
+If you're wondering, the `%command%` there does absolutely nothing for Ommel - its only purpose is to make Steam realize that you're not just passing options to noita.exe (like `-windowed`) but that you actually want to run a different program.
 
 ### Important note about restarting the game
 
