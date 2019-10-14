@@ -15,7 +15,11 @@ On other platforms, you can use the `-exe` and `-args` options to run Wine (pret
 mono ~/Projects/C#/Ommel/bin/Debug/Ommel.exe -noita-path '/home/zatherz/.local/share/noitawine/drive_c/Noita/' -noita-appdata-path '/home/zatherz/.local/share/noitawine/drive_c/users/zatherz/AppData/LocalLow/Nolla_Games_Noita' -extra-checks -exe env -args 'LIBGL_SHOW_FPS=true MESA_GLX_DEPTH_BITS=1024 WINEESYNC=1 WINEFSYNC=1 MESA_EXTENSION_MAX_YEAR=2003 MESA_NO_ERROR=1 vblank_mode=0 WINEPREFIX=/home/zatherz/.local/share/noitawine WINEARCH=win32 WINEPATH=/home/zatherz/.local/share/noitawine/drive_c/Noita mesa_glthread=true /home/zatherz/.local/share/lutris/runners/wine/lutris-4.16-x86_64/bin/wine noita.exe'
 ```
 
-If you run this (and provide valid paths), everything should be done automatically for you. Once all the mods are stitched, the game will run (this is what the `-exe` and `-args` were for). If an error happens or something that could cause an error later is found, you will be informed in the console output. There are plans to make it more user friendly in the near future (for example, by opening up message boxes).
+If you run this (and provide valid paths), everything should be done automatically for you. Once all the mods are stitched, the game will run (this is what the `-exe` and `-args` were for). If an error happens or something that could cause an error later is found, you will be informed in a message box.
+
+### Updating
+
+Since 0.1.8, Ommel can update itself at the press of a button. A message box will pop up if a new version is detected and all you should have to do is just click OK.
 
 ### Steam
 
