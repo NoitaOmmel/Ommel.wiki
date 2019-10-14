@@ -1,4 +1,4 @@
-It might be desirable to export some variables that your mod's data uses into a single file. This is especially useful in the case of XML files or shaders, as there is currently no nice way to supply them arguments through the Lua API at runtime. Ommel has such a feature and it is called placeholders. Placeholders are a simple way to do string replacement on files automatically. To enable them you have to add `strings="1"` to your `OmmelMod` element (in `ommel.xml`):
+It might be desirable to export some variables that your mod's data uses into a single file. This is especially useful in the case of XML files or shaders, as there is currently no nice way to supply them arguments through the Lua API at runtime. Thankfully, Ommel has such a feature called placeholders. Placeholders are a simple way to do string replacement on files automatically. To enable them you have to add `strings="1"` to your `OmmelMod` element (in `ommel.xml`):
 
 ```xml
 <OmmelMod strings="1">
