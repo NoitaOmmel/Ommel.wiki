@@ -1,4 +1,4 @@
 Welcome to the Ommel Wiki!
 
-Here you will find out how to use Ommel to do more with your Noita mods.
-Check out the navigation on the right.
+Want to run a mod that requires Ommel? [Click here](https://github.com/NoitaOmmel/Ommel/wiki/Running).
+Want to create a mod using Ommel's features? [Click here](https://github.com/NoitaOmmel/Ommel/wiki/Basics).
