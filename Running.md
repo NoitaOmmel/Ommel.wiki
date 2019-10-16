@@ -10,4 +10,4 @@ If you are running the game through Wine, the Windows Mono installation will lik
 OMMEL_UNIX=1 OMMEL_APPDATA_PATH=/home/USERNAME/.steam/steam/steamapps/compatdata/881100/pfx/drive_c/users/steamuser/AppData/LocalLow/Nolla_Games_Noita/ %command%
 ```
 
-Make sure to replace `USERNAME` with your username. When Ommel/Mod loads and sees these env variables, it will run Ommel through your system's native Mono instead of the Windows one, working around whatever bug prevents TLS connections from working correctly and giving you a working autoupdate system.
+Make sure to replace `USERNAME` with your username. When Ommel/Mod loads and sees these env variables, it will run Ommel through your system's native Mono instead of the Windows one, working around whatever bug prevents TLS connections from working correctly and giving you a functional autoupdate system.
