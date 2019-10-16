@@ -1,6 +1,6 @@
 ### Ommel/Mod
 
-Since 0.1.11, the best way to launch Ommel is through [OmmelMod](https://modworkshop.net/mydownloads.php?action=view_down&did=25742) (also available here on [GitHub](https://github.com/NoitaOmmel/OmmelMod)). This is a plug-and-play and completely automatic (with the exception of Linux/Mac) solution for using Ommel. Simply download it, insert it into the `mods` folder alongside all other mods including Ommel-enabled mods, and run the game.
+Since 0.1.11, the best way to launch Ommel is through [OmmelMod](https://modworkshop.net/mydownloads.php?action=view_down&did=25742) (also available here on [GitHub](https://github.com/NoitaOmmel/OmmelMod)). This is a plug-and-play and completely automatic (with the exception of Linux/Mac) solution for using Ommel. Simply download it, insert it into the `mods` folder alongside all other mods including Ommel-enabled mods, and run the game. You will have to open up the mod manager from the settings and turn on Ommel, then restart the game with mods active.
 
 ### Linux/Mac
 
