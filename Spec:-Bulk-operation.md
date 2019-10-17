@@ -161,4 +161,6 @@ The elements inside the `Operations` list are actual operation objects, therefor
 </Bulk>
 ```
 
+`TargetFile` and `SourceFile` options in these operations will simply be ignored (overridden) by the Bulk operation.
+
 You can also of course insert more than one operation to be ran against the same source and target files, though that has quite niche use cases.
