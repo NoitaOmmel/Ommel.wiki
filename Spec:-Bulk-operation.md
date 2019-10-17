@@ -1,6 +1,6 @@
 ```xml
 <Bulk>
-	<Mode>Permutations</Mode
+	<Mode>Permutations</Mode>
 
 	<SourceFile>ommeldata/some/file</SourceFile>
 	<SourceFiles>
