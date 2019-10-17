@@ -15,3 +15,4 @@ Now you are ready to start adding operations:
 * [XMLMerge](https://github.com/NoitaOmmel/Ommel/wiki/Spec:-XMLMerge-operation) - for merging XML files
 * [MergeLocalization](https://github.com/NoitaOmmel/Ommel/wiki/Spec:-MergeLocalization-operation) - for adding or modifying translations
 * [Bulk](https://github.com/NoitaOmmel/Ommel/wiki/Spec:-MergeLocalization-operation) - for running bulk operations on multiple files
+* [Message](https://github.com/NoitaOmmel/Ommel/wiki/Spec:-Message-operation) - for displaying the user a message
