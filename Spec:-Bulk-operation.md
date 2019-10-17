@@ -42,7 +42,7 @@
 
 Note: `SourceFile`, `SourceFiles` and `SourceFilePattern` are exclusive, same with `TargetFile`. `TargetFiles` and `TargetFilePattern`. You should specify at most only one of each.
 
-The `Bulk` operation allows on running any operation on multiple files in an easy to specify manner that doesn't require copy pasting or generation of `ommel.xml`.
+The `Bulk` operation allows running any operation on multiple files in an easy to specify manner that doesn't require copy pasting or generation of `ommel.xml`.
 
 Each `Bulk` operation must at least specify a source file and a single operation:
 
