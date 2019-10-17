@@ -31,11 +31,11 @@
 ```
 
 * `Mode` - operating mode, see below
-* `SourceFile` - path to a single source file
-  `SourceFiles` - multiple paths to source files
+* `SourceFile` - path to a single source file  
+  `SourceFiles` - multiple paths to source files  
   `SourceFilePatterns` - regex to select source files
-* `TargetFile` - path to a single target file
-  `TargetFiles` - multiple paths to target files
+* `TargetFile` - path to a single target file  
+  `TargetFiles` - multiple paths to target files  
   `TargetFilePatterns` - regex to select target files
 * `TargetFileExceptionRules` - a list of regex patterns; if a target file matches against any of these, it will not be used
 * `Operations` - a list of file operations
