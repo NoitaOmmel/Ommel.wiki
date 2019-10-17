@@ -11,5 +11,6 @@
 
 ### Event Types
 * `init` - Will execute your script before the game runs its first Lua script. `TargetFile` is ignored if this event is used.
+* `top` - Will execute your script when the `TargetFile` script is ran, before any code from the file.
 * `enter` - Will execute your script when the `TargetFile` script is ran, after all calls to `dofile`.
 * `leave` - Will execute your script after the entirety of the `TargetFile` script is ran.
