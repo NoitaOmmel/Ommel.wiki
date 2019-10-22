@@ -150,3 +150,79 @@ Sometimes it can be cumbersome to insert many preceding elements of the same typ
 The effect of this when applied to `data/entities/player.xml` is that the third item from the inventory will not be spawned in on a new run. To match using the special attribute, simply add an attribute with the name of the property that you want to match against and then set the value to what you want it to be. The above file completely skips over a lot of unrelated `Entity` elements until it finds one with a `name` attribute set to `inventory_quick`.
 
 You can combine more than 1 `MATCH_` attribute in one element and they will all need to be equal for the element to be selected.
+
+### Non-Destructive Modification of Attributes
+
+There are certain attributes in the game such as the `materials_that_damage` field of a DamageModelComponent that are not just simple text values - they are actually lists, usually separated by a comma. Using just the basic replacing functionality, you would have to copy the original value, add your values to the end of the list and use that in your source file. The issues with this are clear - this will overwrite any mods that change that same attribute and requires you to keep it up to date should it change in the vanilla game in the future.
+
+Ommel offers two special kinds of attributes - `CSVAPPEND_...` and `CSVREMOVE_...` - that allow you to add and remove from CSV (comma-separated values) lists.
+
+In the attribute name after either `CSVAPPEND_` or `CSVREMOVE_` you want to insert the name of the original attribute that you want to change (for example, `CSVAPPEND_materials_that_damage`). As for the value, the first character **must** be the list separator (usually `,`), after which is the values to add. The reason that the first character is treated in a special manner is so that Ommel can do the right thing if for some reason the attribute you're adding to ends up empty - instead of ending up with an empty value at the start (`,abc` is two CSV values, `""` and `"abc"`), it will correctly insert it without the preceding comma.
+
+When using `CSVREMOVE_` you can also specify the index instead of the value to search for - you do this by formatting the attribute as such:
+
+`CSVREMOVE_attribute_name=",@2"`
+
+The `,` there denotes the field separator, the `@` tells CSVREMOVE that what follows is the index, and then `2` is the actual index. Don't forget that the lists are zero-indexed, so the first element is `0`, the second `1` and so on.
+
+Please note that when you use `CSVREMOVE_...` with a value (e.g. `CSVREMOVE_some_attrib=",abc"`), it will only remove the first matching entry (so if some_attrib is equal to `"abc,hi,abc"`, the result will be `"hi,abc"`).
+
+Here is an example of a non-destructive patch that when applied to the player entity will make it take damage from a hypothetical material named `test`:
+
+```xml
+<Entity>
+        <DamageModelComponent
+                CSVAPPEND_materials_that_damage=",test"
+                CSVAPPEND_materials_how_much_damage=",0.005"
+        />
+</Entity>
+```
+
+Here is an example of a non-destructive patch that will remove the ability to take damage from acid:
+
+```xml
+<Entity>
+        <DamageModelComponent
+                CSVREMOVE_materials_that_damage=",acid"
+                CSVREMOVE_materials_how_much_damage=",0.005"
+        />
+</Entity>
+```
+
+**Do note** - This works because `0.005` appears only as the respective value for acid. Due to the way `CSVREMOVE_...` works (it removes the first matching element), matching values in this fashion, specifically numbers, might not end up doing what you might expect - if the value `0.005` appeared before the respective field for acid, you would end up shifting the values as it is that preceding value that would be removed and not the right one.
+
+Here is why: Say you had two attributes with a similar relation to `materials_that_damage` and `materials_how_much_damage` (that is, every field in one has a corresponding field in the other). Say they looked like this:
+
+```
+x="a,b,c,d"
+y="1,2,1,2"
+```
+
+Now, if you try to delete `c` from `x` and `1` from `y` in this fashion:
+
+```xml
+CSVREMOVE_materials_that_damage=",c"
+CSVREMOVE_materials_how_much_damage=",1"
+```
+
+It might at first glance look that everything should be fine, but the actual result will be:
+
+```
+x="a,b,d"
+y="2,1,2"
+```
+
+As you can see, the values for `a` and `b` are now shifted, due to the fact that the first `1` element in `y` did not correspond to `c`, it corresponded to `a`.
+
+For situations like this, you might find it safer to remove things by specifying the index:
+
+```xml
+<Entity>
+        <DamageModelComponent
+                CSVREMOVE_materials_that_damage=",@0"
+                CSVREMOVE_materials_how_much_damage=",@0"
+        />
+</Entity>
+```
+
+This does carry the risk that if for some reason `acid` would be completely removed from these lists then you would remove the wrong element, but that is unlikely and easily fixable (by just removing the `CSVREMOVE`s).
