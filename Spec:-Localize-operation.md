@@ -1,7 +1,7 @@
 ```xml
-<MergeLocalization>
+<Localize>
 	<SourceFile>ommeldata/loc/my_loc.xml</SourceFile>
-</MergeLocalization>
+</Localize>
 ```
 
 * `SourceFile` - string - path to the localization file (see below)
@@ -24,7 +24,7 @@ The file that `SourceFile` points to should look like a little like this:
 
 Each `Text` element is a key (think of it as a variable name). Each `Text` element has a list of `Language` elements that specify what the text should say for a particular language. Of course you can have multiple `Text` elements in your localization file.
 
-You can also use `MergeLocalization` to modify existing translations:
+You can also use `Localize` to modify existing translations:
 
 ```xml
 <Localization>
