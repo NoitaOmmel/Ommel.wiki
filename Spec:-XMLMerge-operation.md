@@ -205,7 +205,7 @@ CSVREMOVE_materials_that_damage=",c"
 CSVREMOVE_materials_how_much_damage=",1"
 ```
 
-It might at first glance look that everything should be fine, but the actual result will be:
+It might at first glance look like everything should be fine, but the actual result will be:
 
 ```
 x="a,b,d"
@@ -225,4 +225,4 @@ For situations like this, you might find it safer to remove things by specifying
 </Entity>
 ```
 
-This does carry the risk that if for some reason `acid` would be completely removed from these lists then you would remove the wrong element, but that is unlikely and easily fixable (by just removing the `CSVREMOVE`s).
+This does carry the risk that if for some reason `acid` were to be completely removed from the list then you would end up removing the wrong element, but that is unlikely and easy to fix (by just removing the `CSVREMOVE`s).
