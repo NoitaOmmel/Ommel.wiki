@@ -178,6 +178,17 @@ Here is an example of a non-destructive patch that when applied to the player en
 </Entity>
 ```
 
+It is also possible to add multiple entries:
+
+```xml
+<Entity>
+        <DamageModelComponent
+                CSVAPPEND_materials_that_damage=",test,test2,test3"
+                CSVAPPEND_materials_how_much_damage=",0.005,0.008,0.01"
+        />
+</Entity>
+```
+
 Here is an example of a non-destructive patch that will remove the ability to take damage from acid:
 
 ```xml
