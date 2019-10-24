@@ -14,5 +14,5 @@ Now you are ready to start adding operations:
 * [LuaInsert](https://github.com/NoitaOmmel/Ommel/wiki/Spec:-LuaInsert-operation) - for powerful Lua AST-based insertion
 * [XMLMerge](https://github.com/NoitaOmmel/Ommel/wiki/Spec:-XMLMerge-operation) - for merging XML files
 * [Localize](https://github.com/NoitaOmmel/Ommel/wiki/Spec:-Localize-operation) - for adding or modifying translations
-* [Bulk](https://github.com/NoitaOmmel/Ommel/wiki/Spec:-MergeLocalization-operation) - for running bulk operations on multiple files
+* [Bulk](https://github.com/NoitaOmmel/Ommel/wiki/Spec:-Localize-operation) - for running bulk operations on multiple files
 * [Message](https://github.com/NoitaOmmel/Ommel/wiki/Spec:-Message-operation) - for displaying the user a message
